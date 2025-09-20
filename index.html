@@ -1,0 +1,187 @@
+//code initiale :
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+.pricing {
+width: 300px;
+margin: auto;
+background-color: #fff;
+box-shdow: 0 0 10px #ccc;
+padding: 10px;
+text-align: left;
+}
+
+.title {
+font-size: 22px;
+font-weight: bold;
+}
+
+.price {
+font-size: 18px;
+color: green;
+}
+
+.features {
+list-style: none;
+padding-left: 0;
+}
+
+.features li {
+padding: 4px;
+border-bottom: 1px solid #eee;
+}
+
+.btn {
+background: blue;
+color: white;
+padding: 10px 20px;
+border: none;
+margin-top: 10px;
+}
+
+.btn:hover {
+background: darkblue;
+}
+</style>
+</head>
+<body>
+
+<div class="pricing">
+<h2 class="title">Forfait de base<h2>
+<p class="price">9,99 $/mois</p>
+
+<ul class="features">
+<li>1 Go de stockage</li>
+<li>Assistance de base</li>
+<li>Toutes les fonctionnalités principales</li>
+</ul>
+
+<button class="btn">Démarrer l'essai</button>
+</div>
+
+</body>
+</html>
+
+//code avec correction :
+  <!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carte de Prix Réutilisable</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    padding: 40px;
+    background-color: #f5f5f5;
+  }
+
+  .pricing {
+    width: 300px;
+    margin: 20px;
+    background-color: #fff;
+    box-shadow: 0 0 10px #ccc;
+    padding: 20px;
+    text-align: left;
+    border-radius: 10px;
+    transition: transform 0.3s;
+  }
+
+  .pricing:hover {
+    transform: translateY(-5px);
+  }
+
+  .title {
+    font-size: 22px;
+    font-weight: bold;
+  }
+
+  .price {
+    font-size: 18px;
+    color: green;
+    margin: 10px 0;
+  }
+
+  .features {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .features li {
+    padding: 4px 0;
+    border-bottom: 1px solid #eee;
+  }
+
+  .btn {
+    background: blue;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: darkblue;
+  }
+</style>
+</head>
+<body>
+
+<div id="pricing-container"></div>
+
+<script>
+  // Fonction pour créer une carte de prix
+  function Card(title, price, features) {
+    const container = document.createElement('div');
+    container.className = 'pricing';
+
+    const titleEl = document.createElement('h2');
+    titleEl.className = 'title';
+    titleEl.textContent = title;
+
+    const priceEl = document.createElement('p');
+    priceEl.className = 'price';
+    priceEl.textContent = price;
+
+    const ul = document.createElement('ul');
+    ul.className = 'features';
+    features.forEach(feature => {
+      const li = document.createElement('li');
+      li.textContent = feature;
+      ul.appendChild(li);
+    });
+
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = "Démarrer l'essai";
+
+    container.appendChild(titleEl);
+    container.appendChild(priceEl);
+    container.appendChild(ul);
+    container.appendChild(btn);
+
+    return container;
+  }
+
+  const pricingContainer = document.getElementById('pricing-container');
+
+  // Exemple de cartes réutilisables
+  const plans = [
+    { title: "Forfait de base", price: "9,99 $/mois", features: ["1 Go de stockage", "Assistance de base", "Toutes les fonctionnalités principales"] },
+    { title: "Forfait Pro", price: "19,99 $/mois", features: ["10 Go de stockage", "Assistance prioritaire", "Fonctionnalités avancées"] },
+    { title: "Forfait Premium", price: "29,99 $/mois", features: ["50 Go de stockage", "Support 24/7", "Toutes les fonctionnalités plus extras"] }
+  ];
+
+  plans.forEach(plan => {
+    pricingContainer.appendChild(Card(plan.title, plan.price, plan.features));
+  });
+</script>
+
+</body>
+</html>
